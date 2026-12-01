@@ -301,20 +301,27 @@ $nav-breakpoints: (
       top: 0;
     }
 
+    @include mixins.breakpoints-bpMinMedium {
+      padding: 0 65px;
+    }
+
     @include mixins.breakpoints-bpMinSmall {
+      padding: 0;
+
       .b-site-nav--open & {
         padding: 0;
       }
     }
 
-    // Modified behavior to keep search panel open between desktop and mobile
-    &:has(&__search--active) {
-      @include mixins.breakpoints-bpMaxMedium {
-        height: 100vh;
-        overflow: auto;
-        top: 0;
-      }
-    }
+
+    // search overlay active
+    // &:has(&__search--active) {
+    //   @include mixins.breakpoints-bpMaxMedium {
+    //     height: 100vh;
+    //     overflow: auto;
+    //     top: 0;
+    //   }
+    // }
   }
 
   &--open &__core {
