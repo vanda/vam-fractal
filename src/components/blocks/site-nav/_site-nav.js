@@ -33,69 +33,97 @@ if (siteNav) {
     if (activate) {
       navSearch.classList.add('b-site-nav__core__search--active');
       document.body.style.overflow = 'hidden';
+      document.body.style.height = '100vh';
     } else {
       navSearch.classList.remove('b-site-nav__core__search--active');
       document.body.style.overflow = '';
+      document.body.style.height = '';
     }
   };
+
+  const openMenu = () => {
+    siteNav.classList.add('b-site-nav--open');
+    siteNav.setAttribute('aria-expanded', 'true');
+    navSearchActivate(true);
+    navSearchBtn.classList.add('b-site-nav__core__search-btn--active');
+    // document.addEventListener('keydown', escListener, false); // eslint-disable-line
+    document.querySelector('.js-site-nav-search-btn').title = 'Close Menu';
+  };
+
+  const closeMenu = (tabListener) => {
+    siteNav.classList.remove('b-site-nav--open');
+    siteNav.setAttribute('aria-expanded', 'false');
+    navSearchActivate(false);
+    // document.removeEventListener('keydown', escListener, false); // eslint-disable-line
+    document.removeEventListener('keydown', tabListener, false); // eslint-disable-line
+    navSearchBtn.classList.remove('b-site-nav__core__search-btn--active');
+  };
+
+  const createTabListener = (tabFirst, tabLast) => (e) => {
+    const isTabPressed = e.key === 'Tab';
+    if (isTabPressed) {
+      if (document.activeElement === tabFirst && e.shiftKey) {
+        e.preventDefault();
+        tabLast.focus();
+      } else if (document.activeElement === tabLast && !e.shiftKey) {
+        e.preventDefault();
+        tabFirst.focus();
+      }
+    }
+  };
+
+  // const escListener = (e, tabListener) => { // eslint-disable-line
+  //   document.addEventListener('keydown', (e) => { // eslint-disable-line
+  //     if (e.key === 'Escape' || e.key === 'Esc') { // eslint-disable-line
+  //       if (!e.repeat) { // eslint-disable-line
+  //         closeMenu(tabListener);
+  //         document.removeEventListener('keydown', escListener, false); // eslint-disable-line
+  //         document.removeEventListener('keydown', tabListener, false); // eslint-disable-line
+  //         // console.log('ESC keydown');
+  //       }
+  //     }
+  //   });
+  // };
 
   Array.from(mobileNavToggle, (toggle) => {
     const tabFirst = mobileNavToggleIcon;
     const tabLast = siteNav.querySelector('.b-site-nav__core__item:nth-last-child(2)>a');
-    const tabListener = (e) => {
-      const isTabPressed = e.key === 'Tab';
-      if (isTabPressed) {
-        if (document.activeElement === tabFirst && e.shiftKey) {
-          e.preventDefault();
-          tabLast.focus();
-        } else if (document.activeElement === tabLast && !e.shiftKey) {
-          e.preventDefault();
-          tabFirst.focus();
-        }
-      }
-    };
+    const tabListener = createTabListener(tabFirst, tabLast);
     toggle.addEventListener('click', (e) => {
       e.preventDefault();
       if (siteNav.classList.contains('b-site-nav--open')) {
-        siteNav.classList.remove('b-site-nav--open');
-        siteNav.setAttribute('aria-expanded', 'false');
+        closeMenu();
+        e.target.closest('a').title = 'Open Menu';
         document.removeEventListener('keydown', tabListener, false);
-        navSearchActivate(false);
       } else {
-        siteNav.classList.add('b-site-nav--open');
-        siteNav.setAttribute('aria-expanded', 'true');
+        openMenu();
+        e.target.closest('a').title = 'Close Menu';
         document.addEventListener('keydown', tabListener, false);
-        navSearchActivate(true);
       }
     }, false);
     return true;
   });
 
   if (navSearchBtn) {
+    // const navSearchInput = navSearch.querySelector('.b-search-form__input');
+    // const navSearchBtn = siteNav.querySelector('.js-site-nav-search-btn');
+
     const tabFirst = navSearchInput;
     const tabLast = navSearchBtn;
-    const tabListener = (e) => {
-      const isTabPressed = e.key === 'Tab';
-      if (isTabPressed) {
-        if (document.activeElement === tabFirst && e.shiftKey) {
-          e.preventDefault();
-          tabLast.focus();
-        } else if (document.activeElement === tabLast && !e.shiftKey) {
-          e.preventDefault();
-          tabFirst.focus();
-        }
-      }
-    };
+    const tabListener = createTabListener(tabFirst, tabLast);
+
     navSearchBtn.addEventListener('click', (e) => {
       e.preventDefault();
       if (navSearchBtn.classList.contains('b-site-nav__core__search-btn--active')) {
-        navSearchBtn.classList.remove('b-site-nav__core__search-btn--active');
+        // Search panel is open
+        closeMenu(tabListener);
+        e.target.closest('a').title = 'Open Menu';
         document.removeEventListener('keydown', tabListener, false);
-        navSearchActivate(false);
       } else {
-        navSearchBtn.classList.add('b-site-nav__core__search-btn--active');
+        // Search panel is closed
+        openMenu();
+        e.target.closest('a').title = 'Close Menu';
         document.addEventListener('keydown', tabListener, false);
-        navSearchActivate(true);
       }
     }, false);
   }

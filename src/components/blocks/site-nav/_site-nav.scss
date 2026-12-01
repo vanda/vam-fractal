@@ -19,6 +19,7 @@ $nav-breakpoints: (
   background-image: linear-gradient(hsla(0deg, 0%, 0%, 40%), transparent);
   height: 150px;
   line-height: 1.7;
+  overflow: hidden;
   position: relative;
   z-index: 100;
 
@@ -26,9 +27,18 @@ $nav-breakpoints: (
     display: none;
   }
 
+  &:has(&__core__search--active) {
+    overflow: initial;
+  }
+
   &--mini {
     background: none;
     height: auto;
+
+    @include mixins.breakpoints-bpMaxMedium {
+    // change for ETC+ New Archives mobile nav
+    position: static;
+    }
   }
 
   &__access-nav-link {
@@ -252,6 +262,8 @@ $nav-breakpoints: (
       background: transparent;
       border: none;
       color: base.sitecolors-siteColor("vam-white");
+      position: fixed;
+      top: 20px;
     }
 
     .b-site-nav--open &__icon--hamburger {
@@ -278,12 +290,6 @@ $nav-breakpoints: (
     width: 100%;
     z-index: 2;
 
-    .b-site-nav--open & {
-      height: 100vh;
-      overflow: auto;
-      top: 0;
-    }
-
     @include bpMinNav("small") {
       align-items: center;
       background: none;
@@ -295,12 +301,34 @@ $nav-breakpoints: (
       top: 0;
     }
 
-    @include mixins.breakpoints-bpMinSmall {
+    @include mixins.breakpoints-bpMinMedium {
       padding: 0 65px;
+    }
+
+    @include mixins.breakpoints-bpMinSmall {
+      padding: 0;
 
       .b-site-nav--open & {
         padding: 0;
       }
+    }
+
+
+    // search overlay active
+    // &:has(&__search--active) {
+    //   @include mixins.breakpoints-bpMaxMedium {
+    //     height: 100vh;
+    //     overflow: auto;
+    //     top: 0;
+    //   }
+    // }
+  }
+
+  &--open &__core {
+    @include mixins.breakpoints-bpMaxMedium {
+      height: 100vh;
+      overflow: auto;
+      top: 0;
     }
   }
 
@@ -508,6 +536,7 @@ $nav-breakpoints: (
         top: 0;
         transition: top 0.2s ease-out;
       }
+
     }
 
     @include mixins.breakpoints-bpMinLarge {
@@ -521,6 +550,8 @@ $nav-breakpoints: (
       // All files in the site-nav component contain non-standard BEM classes and
       // should be refactored. NB, 28/9/2022
       /* stylelint-disable selector-class-pattern */
+
+      .b-site-nav--open &,
       .b-site-nav__core__search--active & {
         display: block;
       }
@@ -574,4 +605,5 @@ $nav-breakpoints: (
       }
     }
   }
+
 }
