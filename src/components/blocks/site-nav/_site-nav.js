@@ -49,11 +49,13 @@ if (siteNav) {
     document.addEventListener('keydown', escListener, false); // eslint-disable-line
     document.querySelector('.js-site-nav-search-btn').title = 'Close Menu';
   };
-  const closeMenu = () => {
+
+  const closeMenu = (tabListener) => {
     siteNav.classList.remove('b-site-nav--open');
     siteNav.setAttribute('aria-expanded', 'false');
     navSearchActivate(false);
     document.removeEventListener('keydown', escListener, false); // eslint-disable-line
+    document.removeEventListener('keydown', tabListener, false); // eslint-disable-line
     navSearchBtn.classList.remove('b-site-nav__core__search-btn--active');
   };
 
@@ -70,11 +72,11 @@ if (siteNav) {
     }
   };
 
-  const escListener = (e) => { // eslint-disable-line
+  const escListener = (e, tabListener) => { // eslint-disable-line
     document.addEventListener('keydown', (e) => { // eslint-disable-line
       if (e.key === 'Escape' || e.key === 'Esc') { // eslint-disable-line
         if (!e.repeat) { // eslint-disable-line
-          closeMenu();
+          closeMenu(tabListener);
           document.removeEventListener('keydown', tabListener, false); // eslint-disable-line
           // console.log('ESC keydown');
         }
@@ -110,7 +112,7 @@ if (siteNav) {
       e.preventDefault();
       if (navSearchBtn.classList.contains('b-site-nav__core__search-btn--active')) {
         // Search panel is open
-        closeMenu();
+        closeMenu(tabListener);
         e.target.closest('a').title = 'Open Menu';
         document.removeEventListener('keydown', tabListener, false);
       } else {
