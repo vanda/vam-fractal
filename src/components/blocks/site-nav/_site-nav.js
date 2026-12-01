@@ -46,7 +46,7 @@ if (siteNav) {
     siteNav.setAttribute('aria-expanded', 'true');
     navSearchActivate(true);
     navSearchBtn.classList.add('b-site-nav__core__search-btn--active');
-    document.addEventListener('keydown', escListener, false); // eslint-disable-line
+    // document.addEventListener('keydown', escListener, false); // eslint-disable-line
     document.querySelector('.js-site-nav-search-btn').title = 'Close Menu';
   };
 
@@ -54,7 +54,7 @@ if (siteNav) {
     siteNav.classList.remove('b-site-nav--open');
     siteNav.setAttribute('aria-expanded', 'false');
     navSearchActivate(false);
-    document.removeEventListener('keydown', escListener, false); // eslint-disable-line
+    // document.removeEventListener('keydown', escListener, false); // eslint-disable-line
     document.removeEventListener('keydown', tabListener, false); // eslint-disable-line
     navSearchBtn.classList.remove('b-site-nav__core__search-btn--active');
   };
@@ -72,17 +72,18 @@ if (siteNav) {
     }
   };
 
-  const escListener = (e, tabListener) => { // eslint-disable-line
-    document.addEventListener('keydown', (e) => { // eslint-disable-line
-      if (e.key === 'Escape' || e.key === 'Esc') { // eslint-disable-line
-        if (!e.repeat) { // eslint-disable-line
-          closeMenu(tabListener);
-          document.removeEventListener('keydown', tabListener, false); // eslint-disable-line
-          // console.log('ESC keydown');
-        }
-      }
-    });
-  };
+  // const escListener = (e, tabListener) => { // eslint-disable-line
+  //   document.addEventListener('keydown', (e) => { // eslint-disable-line
+  //     if (e.key === 'Escape' || e.key === 'Esc') { // eslint-disable-line
+  //       if (!e.repeat) { // eslint-disable-line
+  //         closeMenu(tabListener);
+  //         document.removeEventListener('keydown', escListener, false); // eslint-disable-line
+  //         document.removeEventListener('keydown', tabListener, false); // eslint-disable-line
+  //         // console.log('ESC keydown');
+  //       }
+  //     }
+  //   });
+  // };
 
   Array.from(mobileNavToggle, (toggle) => {
     const tabFirst = mobileNavToggleIcon;
@@ -104,6 +105,9 @@ if (siteNav) {
   });
 
   if (navSearchBtn) {
+    // const navSearchInput = navSearch.querySelector('.b-search-form__input');
+    // const navSearchBtn = siteNav.querySelector('.js-site-nav-search-btn');
+
     const tabFirst = navSearchInput;
     const tabLast = navSearchBtn;
     const tabListener = createTabListener(tabFirst, tabLast);
