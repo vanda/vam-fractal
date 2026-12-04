@@ -58,7 +58,7 @@
     }
   }
 
-  &__event-type-label {
+  &__label {
     @include base.typography-typeSetting(2);
     @include base.typography-lineheight(0);
 
