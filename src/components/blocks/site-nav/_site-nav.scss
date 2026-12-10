@@ -36,9 +36,15 @@ $nav-breakpoints: (
     height: auto;
 
     @include mixins.breakpoints-bpMaxMedium {
-    // change for ETC+ New Archives mobile nav
-    position: static;
+      // change for ETC+ New Archives mobile nav
+      position: static;
+
+      .b-site-nav__mobile{
+        z-index:1;
+      }
+
     }
+
   }
 
   &__access-nav-link {
@@ -301,27 +307,14 @@ $nav-breakpoints: (
       top: 0;
     }
 
+    @include mixins.breakpoints-bpMinSmall {
+      padding: 0;
+    }
+
     @include mixins.breakpoints-bpMinMedium {
       padding: 0 65px;
     }
 
-    @include mixins.breakpoints-bpMinSmall {
-      padding: 0;
-
-      .b-site-nav--open & {
-        padding: 0;
-      }
-    }
-
-
-    // search overlay active
-    // &:has(&__search--active) {
-    //   @include mixins.breakpoints-bpMaxMedium {
-    //     height: 100vh;
-    //     overflow: auto;
-    //     top: 0;
-    //   }
-    // }
   }
 
   &--open &__core {
@@ -341,7 +334,12 @@ $nav-breakpoints: (
     margin: 40px 0 0;
 
     .b-site-nav--open & {
-      display: block;
+      // display: block;
+
+      @include mixins.breakpoints-bpMaxMedium {
+        display:flex;
+        flex-direction:column;
+      }
     }
 
     @include bpMinNav("small") {
