@@ -2,6 +2,8 @@
 @use "../../base";
 
 .b-toggle-set {
+  $toggle-set: &;
+
   &__nav {
     display: flex;
     flex-wrap: nowrap;
@@ -33,12 +35,14 @@
     opacity: 0;
     pointer-events: none;
 
-    &--pre-loaded,
-    &--active {
+    &--pre-loaded {
       display: block;
     }
 
-    &--active {
+    &--active,
+    #{$toggle-set}:not(:has(&--active)) [data-toggle-set-default-type], // activate the marked default target if assigned
+    #{$toggle-set}:not(:has(&--active, &[data-toggle-set-default-type])) #{$toggle-set}__nav + & { // else activate the first target by default
+      display: block;
       height: auto;
       opacity: 1;
       pointer-events: auto;
