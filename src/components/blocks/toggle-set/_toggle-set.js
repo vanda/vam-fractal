@@ -80,6 +80,6 @@ document.addEventListener('DOMContentLoaded', () => {
   };
   /* create an observer
    * and observe each toggleSet */
-  const observer = new IntersectionObserver(onIntersectionObserved, { threshold: 0.5 });
+  const observer = new IntersectionObserver(onIntersectionObserved);
   toggleSets.forEach((toggleSet) => observer.observe(toggleSet));
 });

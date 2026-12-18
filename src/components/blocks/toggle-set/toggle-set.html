@@ -1,11 +1,12 @@
 <div class="b-toggle-set">
   <nav class="b-toggle-set__nav" role="tablist" aria-label="[Name] sub-navigation">
     {% for toggle in toggles %}
+    <!-- mark the default tab with data-toggle-set-default-type, if default other than the first -->
     <button class="b-toggle-set__button u-btn u-btn--pill {% if onDark %}u-btn--pill-dark{% endif %}"
       {% if loop.index == 3 %}data-toggle-set-default-type{% endif %}
       role="tab"
       aria-label="Only show: {{ toggle }}"
-      aria-controls="toggle-set-target-id-{{ loop.index }}" aria-expanded="false" aria-selected="false"
+      aria-controls="toggle-set-target-id-{{ loop.index }}"
       >
       {{ toggle }}
     </button>
@@ -14,7 +15,8 @@
 
   
   {% for toggle in toggles %}
-  <div class="b-toggle-set__target" id="toggle-set-target-id-{{ loop.index }}">
+  <!-- mark the default tab with data-toggle-set-default-type, if default other than the first -->
+  <div class="b-toggle-set__target" id="toggle-set-target-id-{{ loop.index }}" {% if loop.index == 3 %}data-toggle-set-default-type{% endif %}>
     <!-- example toggleable content -->
     {%- render "@carousel" -%}
   </div>
